@@ -10,7 +10,7 @@
 
 ![第三幕「消」：墨梅生长，点染梅瓣](figures/04-第三幕-消.png)
 
-[查看演示视频](videos/1.mp4) · [查看春至效果](figures/05-春至.png)
+[查看演示视频](videos/1.mp4) · [查看春至效果](figures/05-春至.png) · [技术说明文档](技术说明文档.md)
 
 ## 快速开始
 
@@ -178,6 +178,7 @@ __xh.state;     // 查看幕次、画质、雪量、已染瓣数等状态
 Xiao_Han/
 ├── index.html                 页面入口与界面结构
 ├── README.md                  作品介绍与使用说明
+├── 技术说明文档.md             架构、算法、参数与验证方法
 ├── css/
 │   └── style.css              界面样式、竖排文字与转场
 ├── js/
@@ -217,4 +218,4 @@ Xiao_Han/
 - K. Karplus, A. Strong, *Digital Synthesis of Plucked-String and Drum Timbres*, 1983：拨弦合成。
 - R. Bridson 等, *Curl-Noise for Procedural Fluid Flow*, 2007：落雪风场。
 
-作品的设计与实现说明参考配套《技术说明文档》，具体运行行为以仓库代码为准。
+完整的架构、算法、参数与验证方法见[《技术说明文档》](技术说明文档.md)。
