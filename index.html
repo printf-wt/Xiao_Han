@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>消寒 · 一幅会生长的九九消寒图</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- 底层：WebGL 画面（冰晶窗、水墨雪山）；上层：Canvas 2D 梅枝 -->
+<canvas id="stage"></canvas>
+<canvas id="plum"></canvas>
+
+<!-- 幕名 -->
+<div id="act" class="vertical hidden"><span class="num">一</span><span class="name">凝</span></div>
+
+<!-- 第三幕：数九与已染瓣数 -->
+<div id="info" class="vertical hidden"><span id="solstice"></span><span id="count"></span></div>
+
+<!-- 操作提示 -->
+<div id="hint" class="hidden"></div>
+
+<!-- 进入下一幕 -->
+<button id="next" class="hidden">推 窗</button>
+
+<!-- 右下角开关：麦克风呵气、声音 -->
+<div id="tools" class="hidden">
+  <button id="mic" title="开启后，对着麦克风呵气：第一幕让玻璃起雾结霜，第二幕把雪吹起">麦克风呵气 · 关</button>
+  <button id="snd">声 · 开</button>
+</div>
+
+<!-- 结尾：八十一瓣染尽，春至 -->
+<div id="spring" class="hidden">
+  <div class="poem vertical">亭前垂柳<br>珍重待春風</div>
+  <div class="big">春</div>
+  <div class="seal">消寒</div>
+  <button id="again">再画一幅</button>
+</div>
+
+<!-- 扉页 -->
+<div id="intro">
+  <div class="title">消寒</div>
+  <div class="sub">九九消寒图 &nbsp;·&nbsp; 代码凝冬 算法绘寒</div>
+  <button id="enter">入 画</button>
+</div>
+
+<!-- 降级提示 -->
+<div id="fallback" class="hidden">当前浏览器不支持 WebGL2，已切换为 Canvas 2D 简化版（仅第三幕）</div>
+
+<script src="js/gl.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/snow.js"></script>
+<script src="js/frost.js"></script>
+<script src="js/plum.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/breath.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
