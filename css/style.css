@@ -1,0 +1,192 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #0b0f16;
+  color: #e8edf2;
+  /* 仅使用系统自带宋体族，不嵌入任何字体文件 */
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  -webkit-user-select: none; user-select: none;
+}
+
+#stage {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.hidden { opacity: 0 !important; pointer-events: none !important; }
+
+.vertical { writing-mode: vertical-rl; }
+
+#act {
+  position: fixed; top: 6vh; left: 4vw;
+  letter-spacing: .5em;
+  text-shadow: 0 0 12px rgba(10, 16, 26, .8);
+  transition: opacity 2s ease;
+  pointer-events: none;
+}
+#act .num { font-size: 14px; opacity: .6; }
+#act .name { font-size: 30px; margin-top: .4em; }
+
+#hint {
+  position: fixed; left: 0; right: 0; bottom: 5vh;
+  text-align: center;
+  font-size: 15px; letter-spacing: .4em;
+  opacity: .75;
+  text-shadow: 0 0 10px rgba(10, 16, 26, .9);
+  transition: opacity 2s ease;
+  pointer-events: none;
+}
+
+#next {
+  position: fixed; left: 50%; bottom: 11vh;
+  transform: translateX(-50%);
+  padding: .65em 2.2em;
+  font: inherit; font-size: 16px; letter-spacing: .6em; text-indent: .6em;
+  color: #e8edf2;
+  background: rgba(14, 20, 30, .40);
+  border: 1px solid rgba(232, 237, 242, .55);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: opacity 1.5s ease, background .4s ease, color .4s ease;
+}
+#next:hover { background: rgba(232, 237, 242, .92); color: #0b0f16; }
+
+#tools {
+  position: fixed; right: 3vw; bottom: 4.2vh;
+  display: flex; gap: .8em;
+  transition: opacity 2s ease;
+}
+#tools button {
+  padding: .5em 1em;
+  font: inherit; font-size: 13px; letter-spacing: .2em;
+  color: #e8edf2;
+  background: rgba(14, 20, 30, .35);
+  border: 1px solid rgba(232, 237, 242, .35);
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: .7;
+  transition: opacity .6s ease, background .3s ease;
+}
+#tools button:hover { opacity: 1; background: rgba(14, 20, 30, .6); }
+#tools button.on { border-color: #d9a48a; color: #f0c9b4; }
+
+#intro {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(8, 12, 20, .35), rgba(8, 12, 20, .78));
+  transition: opacity 1.8s ease;
+}
+#intro .title {
+  font-size: clamp(64px, 14vw, 168px);
+  letter-spacing: .3em; margin-right: -.3em;
+  font-weight: 600;
+  text-shadow: 0 0 40px rgba(180, 205, 235, .45);
+}
+#intro .sub {
+  margin-top: 2.2em;
+  font-size: clamp(13px, 1.5vw, 18px);
+  letter-spacing: .45em; margin-right: -.45em;
+  opacity: .8;
+}
+#enter {
+  margin-top: 4.5em;
+  padding: .7em 2.4em;
+  font: inherit; font-size: 17px; letter-spacing: .6em; text-indent: .6em;
+  color: #e8edf2;
+  background: transparent;
+  border: 1px solid rgba(232, 237, 242, .55);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background .4s ease, color .4s ease;
+}
+#enter:hover { background: rgba(232, 237, 242, .92); color: #0b0f16; }
+
+#fallback {
+  position: fixed; top: 2.5vh; left: 50%;
+  transform: translateX(-50%);
+  padding: .5em 1.2em;
+  background: rgba(14, 20, 30, .7);
+  border-radius: 2px;
+  font-size: 13px; letter-spacing: .1em;
+  white-space: nowrap;
+  transition: opacity 2s ease;
+  pointer-events: none;
+}
+
+/* 梅枝层叠在画面之上，指针事件交给下面的主画布统一处理 */
+#plum {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+#info {
+  position: fixed; left: 4vw; bottom: 9vh;
+  font-size: 14px; letter-spacing: .35em; line-height: 2;
+  transition: opacity 2s ease;
+  pointer-events: none;
+}
+#info span { display: block; }
+#info #count { opacity: .7; }
+
+/* 第二幕起画面转为纸色，文字改用墨色 */
+body.ink #hint, body.ink #info { color: #1c2029; text-shadow: 0 0 8px rgba(244, 243, 236, .95); }
+body.ink #tools button, body.ink #next {
+  color: #1c2029;
+  background: rgba(244, 243, 236, .55);
+  border-color: rgba(28, 32, 41, .45);
+}
+body.ink #tools button:hover, body.ink #next:hover { background: rgba(28, 32, 41, .88); color: #f1f0e9; }
+body.ink #tools button.on { border-color: #b3303b; color: #9a2632; }
+
+#spring {
+  position: fixed; inset: 0;
+  /* 梅枝自右下斜出，题字落在左下的留白处 */
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  gap: 1.6vw;
+  padding: 0 0 15vh 6vw;
+  color: #1c2029;
+  transition: opacity 4s ease;
+  pointer-events: none;
+}
+#spring .big {
+  line-height: 1;
+  font-size: clamp(90px, 19vh, 220px);
+  font-weight: 600;
+  text-shadow: 0 0 30px rgba(244, 243, 236, .9), 0 0 60px rgba(244, 243, 236, .7);
+}
+#spring .poem {
+  order: 2;
+  font-size: clamp(16px, 2.4vh, 24px);
+  letter-spacing: .5em; line-height: 2.2;
+  text-shadow: 0 0 10px rgba(244, 243, 236, .95);
+}
+#spring .seal {
+  order: 3;
+  writing-mode: vertical-rl;
+  padding: .35em .25em;
+  font-size: 15px; letter-spacing: .15em;
+  color: #f4ece4;
+  background: #b3303b;
+  border-radius: 3px;
+}
+#again {
+  position: fixed; left: 50%; bottom: 9vh;
+  transform: translateX(-50%);
+  padding: .6em 2em;
+  font: inherit; font-size: 15px; letter-spacing: .4em; text-indent: .4em;
+  color: #1c2029;
+  background: rgba(244, 243, 236, .6);
+  border: 1px solid rgba(28, 32, 41, .5);
+  border-radius: 2px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background .4s ease, color .4s ease;
+}
+#again:hover { background: rgba(28, 32, 41, .88); color: #f1f0e9; }
+#spring.hidden #again { pointer-events: none; }
